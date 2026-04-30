@@ -24,7 +24,7 @@ public:
         Node *nodeBaru = new Node;
         nodeBaru->noMhs = nim;
         nodeBaru->next = NULL;
-        
+
         if (START == NULL || nim <= START->noMhs) {
             if ((START != NULL) && (nim == START->noMhs)) {
                 cout << "\nDuplikasi noMhs tidak diijinkan\n";
@@ -34,3 +34,19 @@ public:
             START = nodeBaru;
             return;
         }
+        
+        Node *previous = START;
+        Node *current = START;
+
+        while ((current != NULL) && (nim >= current->noMhs)) {
+            if (nim == current->noMhs) {
+                cout << "\nDuplikasi noMhs tidak diijinkan\n";
+                return;
+            }
+            previous = current;
+            current = current->next;
+        }
+
+        nodeBaru->next = current;
+        previous->next = nodeBaru;
+    }
